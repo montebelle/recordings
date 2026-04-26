@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recordings Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/web/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="tab-bar">
+        <button class="tab-btn active" data-tab="search">Search</button>
+        <button class="tab-btn" data-tab="pipeline">Pipeline</button>
+      </nav>
+
+      <section id="tab-search" class="tab-pane active">
+        <div class="search-layout">
+          <aside class="session-sidebar" id="session-sidebar">
+            <div class="session-sidebar-header">
+              <h3>Chats</h3>
+              <button id="btn-new-chat" class="new-chat-btn" type="button" title="New Chat">+</button>
+            </div>
+            <div id="session-list" class="session-list"></div>
+          </aside>
+        <div class="search-stack">
+          <article class="panel chat-panel">
+            <div id="chat-messages" class="chat-messages">
+              <div class="chat-empty">Ask a question to search your recordings and documents.</div>
+            </div>
+            <form id="search-form" class="chat-input-wrap">
+              <textarea id="query" name="query" rows="1" placeholder="Ask a question..."></textarea>
+              <button id="submit-button" type="submit" class="send-btn" aria-label="Send">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13V9.5L7 8L3 6.5V3L14 8L3 13Z" fill="currentColor"/></svg>
+              </button>
+            </form>
+            <div class="chat-toolbar">
+              <label class="toolbar-setting">
+                <span>Model</span>
+                <select id="model-select"></select>
+              </label>
+              <label class="toolbar-setting toolbar-think" id="think-setting">
+                <span>Think</span>
+                <button type="button" id="btn-think" class="think-toggle" aria-pressed="false">Off</button>
+                <button type="button" class="info-btn" data-tip="Enable reasoning mode. Model thinks step-by-step before answering. Slower but more accurate for complex questions.">?</button>
+              </label>
+              <label class="toolbar-setting">
+                <span>Sources</span>
+                <input id="top-k" type="number" min="1" max="20" value="7">
+                <button type="button" class="info-btn" data-tip="Number of document chunks retrieved for context. More sources = broader coverage but slower. 3–7 is usually ideal.">?</button>
+              </label>
+              <label class="toolbar-setting">
+                <span>Creativity</span>
+                <output id="temp-value">0.3</output>
+                <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.3">
+                <button type="button" class="info-btn" data-tip="How creative or varied the answers are. Low = factual and consistent. High = more diverse and exploratory.">?</button>
+              </label>
+              <div class="toolbar-right">
+                <span id="token-counter" class="token-counter"></span>
+                <span id="status" class="status-inline" aria-live="polite">Ready</span>
+                <button id="btn-clear-chat" class="clear-btn" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="model-hint" class="model-hint"></div>
+          </article>
+
+          <article class="panel sources-panel">
+            <div class="panel-header">
+              <p class="panel-kicker">Retrieved context</p>
+              <h2>Relevant chunks</h2>
+            </div>
+            <div id="sources" class="sources empty">No results yet.</div>
+          </article>
+        </div>
+        </div>
+      </section>
+
+      <section id="tab-pipeline" class="tab-pane">
+        <div class="panel pipeline-content">
+          <div class="upload-zone" id="upload-zone">
+            <p>Drag &amp; drop files here, or <label class="upload-label">browse<input type="file" id="file-input" accept=".m4a,.pdf,.docx,.xlsx,.xls,.pptx,.eml,.msg" multiple hidden></label></p>
+            <p class="upload-hint">.m4a, .pdf, .docx, .xlsx, .pptx, .eml, .msg</p>
+            <div class="upload-row">
+              <label class="query-label" for="project-name">Project folder</label>
+              <input id="project-name" type="text" placeholder="e.g. project/topic">
+            </div>
+          </div>
+
+          <nav class="sub-tab-bar" id="folder-tabs"></nav>
+
+          <div class="file-table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>File</th>
+                  <th>Type</th>
+                  <th>Transcribed</th>
+                  <th>Extracted</th>
+                  <th>Notes</th>
+                  <th>Embedded</th>
+                </tr>
+              </thead>
+              <tbody id="file-table-body">
+                <tr><td colspan="7" class="empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pipeline-actions">
+            <button id="btn-refresh" class="btn-secondary" type="button">Refresh</button>
+            <button id="btn-transcribe" class="btn-pipeline" type="button">Transcribe</button>
+            <button id="btn-extract" class="btn-pipeline" type="button">Extract Docs</button>
+            <button id="btn-notes" class="btn-pipeline" type="button">Notes</button>
+            <button id="btn-embed" class="btn-pipeline" type="button">Embed</button>
+            <button id="btn-run-all" type="button">Run All</button>
+          </div>
+
+          <div id="pipeline-log" class="pipeline-log" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="result-template">
+      <article class="source-card">
+        <div class="source-meta">
+          <span class="source-pill"></span>
+          <span class="source-date"></span>
+          <span class="source-distance"></span>
+        </div>
+        <h3 class="source-title"></h3>
+        <p class="source-text"></p>
+      </article>
+    </template>
+
+    <script src="/web/app.js" defer></script>
+  </body>
+</html>

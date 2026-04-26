@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtualenvs
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Environment
+.env
+
+# Runtime state (created when the pipeline runs)
+vectordb/
+sessions.db
+sessions.db-wal
+sessions.db-shm
+SharePoint/
+transcripts/
+notes/
+
+# Build / IDE
+.idea/
+.vscode/
