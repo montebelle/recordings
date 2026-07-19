@@ -1,0 +1,13 @@
+# Generated from the install command previously inlined in README.md.
+# Unpinned deliberately: these track upstream, and the project targets
+# current versions on Apple Silicon.
+extract-msg
+fastapi
+lancedb
+openpyxl
+pymupdf
+python-docx
+python-pptx
+requests
+sse-starlette
+uvicorn

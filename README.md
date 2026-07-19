@@ -1,6 +1,39 @@
 # Recordings
 
-Fully local RAG pipeline for transcribing, indexing, and searching meeting recordings, documents, and emails. All processing runs on-device — no data leaves your machine.
+**Fully local RAG pipeline for meeting recordings, documents, and email.** Transcribes, indexes, and makes everything searchable — with a web UI and an MCP server so an assistant can query it directly. All processing runs on-device.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](https://www.python.org/)
+[![Local only](https://img.shields.io/badge/data-100%25%20local-success)](#what-this-does)
+[![Vector store](https://img.shields.io/badge/vectors-LanceDB-orange)](https://lancedb.com/)
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m uvicorn web_app:app --port 8001    # then open http://127.0.0.1:8001
+```
+
+## Contents
+
+- [What This Does](#what-this-does)
+- [TL;DR - Just Get Started](#tldr---just-get-started)
+- [Installation](#installation)
+- [Quick Start (Web UI)](#quick-start-web-ui)
+- [Common Workflows](#common-workflows)
+- [Quick Start (CLI)](#quick-start-cli)
+- [Structure](#structure)
+- [Quick Start](#quick-start)
+- [Pipeline](#pipeline)
+- [Web UI](#web-ui)
+- [Sessions](#sessions)
+- [API Endpoints](#api-endpoints)
+- [CLI Usage](#cli-usage)
+- [MCP Server](#mcp-server)
+- [SharePoint Files](#sharepoint-files)
+- [Privacy](#privacy)
+- [Requirements](#requirements)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
 
 ## What This Does
 
@@ -476,3 +509,7 @@ lsof -i :8001
 - Large files (>100MB) may take several minutes
 - Check Ollama is running: look for "ollama" in Task Manager (Windows) or Activity Monitor (macOS)
 - **Audio transcription (.m4a files)**: Only works on Apple Silicon Macs (M1/M2/M3) due to MLX Whisper requirement. On Windows/Intel Macs, manually transcribe audio first or upload pre-existing transcripts (.txt files)
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
